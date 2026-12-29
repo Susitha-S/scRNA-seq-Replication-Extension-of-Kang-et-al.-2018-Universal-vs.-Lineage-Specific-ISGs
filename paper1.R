@@ -127,7 +127,7 @@ ifnb_major <- subset(ifnb, subset = cell %in% lineages)
 ordered_idents <- as.vector(rbind(paste0(lineages, "_CTRL"), paste0(lineages, "_STIM")))
 Idents(ifnb_major) <- factor(ifnb_major$celltype.stim, levels = rev(ordered_idents))
 
-#Build the clean DotPlot
+#DotPlot
 p_isg <- DotPlot(
   ifnb_major,
   features = unique(c(univ_plot, spec_plot)),
@@ -139,12 +139,4 @@ p_isg <- DotPlot(
   ) +
   ggtitle("Universal vs. Lineage-Specific ISGs (CTRL vs. STIM)")
 
-#View & save high-res PNG
-p_isg
-ggsave(
-  filename = path.expand("~/gse96583/plots/universal_vs_specific_ISGs_dotplot.png"),
-  plot = p_isg,
-  width = 12,
-  height = 6.5,
-  dpi = 300
-)
+
